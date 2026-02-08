@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mare Italiano | Content Creator Marino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabili e reset */
+        :root {
+            --primary-blue: #0077b6;
+            --secondary-blue: #00b4d8;
+            --light-blue: #90e0ef;
+            --dark-blue: #03045e;
+            --sand: #e9c46a;
+            --white: #ffffff;
+            --dark: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e navigazione */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--sand);
+            color: var(--dark);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 50, 100, 0.7), rgba(0, 50, 100, 0.5)), url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--sand);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        /* Sezione contenuti */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-blue);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Contenuti in evidenza */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .content-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+        
+        .card-content p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .card-tag {
+            display: inline-block;
+            background-color: var(--light-blue);
+            color: var(--dark-blue);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Sezione servizi */
+        .services {
+            background-color: #f0f8ff;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-item {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* Shop */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--sand);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--sand);
+            color: var(--dark);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Carrello */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            z-index: 1001;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+        
+        .cart-modal.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .cart-item-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e navigazione -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-water"></i>
+                    <span>Mare Italiano</span>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#content">Contenuti</a></li>
+                    <li><a href="#services">Servizi</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">Chi Sono</a></li>
+                    <li><a href="#contact">Contatti</a></li>
+                </ul>
+                
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Carrello laterale -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Il tuo carrello</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <span>Totale:</span>
+            <span id="cartTotal">€0.00</span>
+        </div>
+        <button class="btn checkout-btn" id="checkoutBtn">Procedi al checkout</button>
+    </div>
+    
+    <!-- Hero section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Scopri le meraviglie del mare italiano</h1>
+            <p>Esplora, immergiti e vivi l'emozione del mare attraverso i miei contenuti. Itinerari unici, fotografie mozzafiato e video emozionanti che celebrano la bellezza delle coste italiane.</p>
+            <a href="#content" class="btn">Scopri i contenuti</a>
+        </div>
+    </section>
+    
+    <!-- Sezione contenuti -->
+    <section class="section" id="content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contenuti in evidenza</h2>
+                <p>Esplora le bellezze marine d'Italia attraverso i miei ultimi contenuti</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cala dei gabbiani" class="card-image">
+                    <div class="card-content">
+                        <span class="card-tag">Sicilia</span>
+                        <h3>Le calette segrete di Favignana</h3>
+                        <p>Un viaggio tra le calette più nascoste dell'isola, con consigli su come raggiungerle e quando visitarle per vivere un'esperienza unica.</p>
+                        <a href="#" class="btn">Guarda il video</a>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Costiera Amalfitana" class="card-image">
+                    <div class="card-content">
+                        <span class="card-tag">Costiera Amalfitana</span>
+                        <h3>Navigando tra Positano e Amalfi</h3>
+                        <p>Un itinerario in barca lungo la costiera più famosa d'Italia, con tappe nelle grotte marine e nei ristoranti sul mare più autentici.</p>
+                        <a href="#" class="btn">Leggi l'articolo</a>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sardegna subacquea" class="card-image">
+                    <div class="card-content">
+                        <span class="card-tag">Sardegna</span>
+                        <h3>Il mondo sommerso della Maddalena</h3>
+                        <p>Immagini subacquee straordinarie dell'arcipelago della Maddalena, tra coralli, pesci colorati e relitti affascinanti.</p>
+                        <a href="#" class="btn">Guarda la gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sezione servizi -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servizi offerti</h2>
+                <p>Oltre ai contenuti, offro servizi personalizzati per appassionati del mare</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Itinerari personalizzati</h3>
+                    <p>Creo itinerari su misura per le tue esigenze, che tu sia un subacqueo esperto o un amante del relax in spiaggia.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Servizi fotografici</h3>
+                    <p>Servizi fotografici professionali in location marine, per immortalare i tuoi momenti più speciali.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Riprese video</h3>
+                    <p>Riprese aeree, subacquee e terrestri per documentari, promo aziendali o ricordi di viaggio.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Workshop</h3>
+                    <p>Workshop di fotografia marina e videomaking per imparare a catturare la bellezza del mare.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sezione shop -->
+    <section class="section" id="shop">
+        <div class="container">
+            <div class="section-title">
+                <h2>Shop</h2>
+                <p>Acquista itinerari, stampe, foto e video per portare con te un pezzo di mare italiano</p>
+            </div>
+            
+            <div class="shop-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Itinerario Puglia" class="product-image">
+                    <div class="product-content">
+                        <h3>Itinerario Puglia: le grotte marine</h3>
+                        <p>Guida completa di 7 giorni tra le grotte più spettacolari della costa pugliese, con consigli su dove mangiare e dormire.</p>
+                        <div class="product-price">€24.99</div>
+                        <button class="btn add-to-cart" data-product="Itinerario Puglia" data-price="24.99">Aggiungi al carrello</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Stampa Costiera" class="product-image">
+                    <div class="product-content">
+                        <h3>Stampa premium: Tramonto in Costiera</h3>
+                        <p>Stampa fine art su carta di alta qualità, perfetta per arredare la tua casa con un tocco di mare italiano.</p>
+                        <div class="product-price">€89.99</div>
+                        <button class="btn add-to-cart" data-product="Stampa Costiera" data-price="89.99">Aggiungi al carrello</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3e2ede5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Video sottomarino" class="product-image">
+                    <div class="product-content">
+                        <h3>Video 4K: Vita sottomarina della Sicilia</h3>
+                        <p>Video in 4K di 30 minuti che documenta la vita marina delle coste siciliane, con commento esplicativo.</p>
+                        <div class="product-price">€39.99</div>
+                        <button class="btn add-to-cart" data-product="Video Sicilia 4K" data-price="39.99">Aggiungi al carrello</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Pacchetto foto" class="product-image">
+                    <div class="product-content">
+                        <h3>Pacchetto foto digitali: Isole Eolie</h3>
+                        <p>Collezione di 50 foto ad alta risoluzione delle Isole Eolie, perfette per uso personale o professionale.</p>
+                        <div class="product-price">€149.99</div>
+                        <button class="btn add-to-cart" data-product="Foto Isole Eolie" data-price="149.99">Aggiungi al carrello</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Mare Italiano</h3>
+                    <p>Content creator specializzato nella documentazione delle bellezze marine italiane. Condivido la mia passione attraverso foto, video e itinerari.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Link rapidi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#content">Contenuti</a></li>
+                        <li><a href="#services">Servizi</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Servizi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Itinerari personalizzati</a></li>
+                        <li><a href="#">Stampe e foto</a></li>
+                        <li><a href="#">Video e documentari</a></li>
+                        <li><a href="#">Workshop</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contatti</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@mareitaliano.it</li>
+                        <li><i class="fas fa-phone"></i> +39 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Livorno, Italia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Mare Italiano. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Funzionalità del carrello
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartModal = document.getElementById('cartModal');
+            const closeCart = document.getElementById('closeCart');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotal');
+            const cartCountElement = document.querySelector('.cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            let cart = [];
+            
+            // Apri/chiudi carrello
+            cartIcon.addEventListener('click', () => {
+                cartModal.classList.add('active');
+            });
+            
+            closeCart.addEventListener('click', () => {
+                cartModal.classList.remove('active');
+            });
+            
+            // Aggiungi prodotto al carrello
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const product = button.getAttribute('data-product');
+                    const price = parseFloat(button.getAttribute('data-price'));
+                    
+                    // Aggiungi al carrello
+                    cart.push({product, price});
+                    
+                    // Aggiorna il carrello
+                    updateCart();
+                    
+                    // Mostra conferma
+                    alert(`${product} è stato aggiunto al carrello!`);
+                });
+            });
+            
+            // Aggiorna visualizzazione carrello
+            function updateCart() {
+                // Aggiorna contatore
+                cartCountElement.textContent = cart.length;
+                
+                // Svuota contenitore
+                cartItemsContainer.innerHTML = '';
+                
+                // Calcola totale
+                let total = 0;
+                
+                // Aggiungi prodotti al carrello
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="${item.product}">
+                        <div class="cart-item-info">
+                            <h4>${item.product}</h4>
+                            <div class="cart-item-price">€${item.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItem);
+                });
+                
+                // Aggiorna totale
+                cartTotalElement.textContent = `€${total.toFixed(2)}`;
+            }
+            
+            // Checkout
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('Il carrello è vuoto!');
+                    return;
+                }
+                
+                alert(`Grazie per il tuo acquisto! Totale: ${cartTotalElement.textContent}`);
+                cart = [];
+                updateCart();
+                cartModal.classList.remove('active');
+            });
+            
+            // Smooth scrolling per i link interni
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
